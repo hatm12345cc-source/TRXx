@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRX | الموقع الرسمي الليلي</title>
+    <style>
+        :root {
+            --bg: #020205;
+            --purple: #8e2de2;
+            --card: rgba(15, 15, 19, 0.8);
+            --accent: #00e5ff;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0; padding: 0;
+            text-align: center;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /*  أنيميشن النجوم الخلفية اليليه القمريه */
+        .stars-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute; background: white; border-radius: 50%;
+            opacity: 0.5; animation: twinkle var(--duration) infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* أنيميشن الرقص للصور */
+        @keyframes dance {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        .dancing { animation: dance 2.5s ease-in-out infinite; }
+
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 5%; background: rgba(0,0,0,0.85);
+            border-bottom: 2px solid var(--purple);
+            position: sticky; top: 0; z-index: 1000; backdrop-filter: blur(10px);
+        }
+
+        .menu-btn { 
+            width: 50px; height: 50px; cursor: pointer; 
+            border-radius: 50%; border: 2px solid var(--purple); 
+            object-fit: cover; box-shadow: 0 0 10px var(--purple);
+        }
+        
+        .logo { font-size: 28px; font-weight: bold; letter-spacing: 2px; }
+        .logo span { color: var(--purple); text-shadow: 0 0 10px var(--purple); }
+
+        .container { max-width: 600px; margin: 20px auto; padding: 15px; position: relative; }
+
+        .section-title {
+            color: var(--accent); font-size: 26px; margin: 40px 0 20px;
+            font-weight: bold; text-shadow: 0 0 15px var(--purple);
+            padding-top: 80px;
+        }
+
+        .main-img-trx {
+            width: 220px; height: 220px; border-radius: 40px;
+            margin-bottom: 20px; border: 3px solid var(--purple);
+            object-fit: cover; box-shadow: 0 0 30px rgba(142, 45, 226, 0.6);
+        }
+
+        .card {
+            background: var(--card); border-radius: 25px; padding: 20px;
+            border: 1px solid rgba(142, 45, 226, 0.2); margin-bottom: 25px; 
+            text-align: right; backdrop-filter: blur(5px);
+        }
+
+        .card img { width: 100%; border-radius: 15px; margin-bottom: 12px; border: 1px solid #333; }
+
+        .btn-install {
+            display: block; padding: 15px; border-radius: 12px;
+            background: linear-gradient(90deg, #8e2de2, #4a00e0);
+            color: white; text-decoration: none; font-weight: bold;
+            margin-top: 10px; text-align: center; font-size: 18px;
+            transition: 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        
+        .btn-install:hover { transform: scale(1.02); filter: brightness(1.2); }
+
+        .btn-nav { background: rgba(26, 26, 32, 0.9); border: 1px solid var(--purple); margin-bottom: 10px; cursor: pointer; }
+        .btn-vn { background: linear-gradient(90deg, #00c6ff, #0072ff); }
+
+        /* القائمة الجانبية */
+        #sideMenu {
+            display: none; position: fixed; top: 0; right: 0;
+            width: 100%; height: 100%; background: rgba(2, 2, 5, 0.98);
+            z-index: 2000; flex-direction: column; justify-content: center; align-items: center;
+        }
+
+        .close-btn { position: absolute; top: 20px; left: 20px; font-size: 40px; cursor: pointer; color: var(--purple); }
+
+        footer { padding: 40px; color: #666; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="stars-container" id="stars"></div>
+
+<header>
+    <img src="https://raw.githubusercontent.com/hatm12345cc-source/TRX/refs/heads/main/IMG_1996.png" class="menu-btn dancing" onclick="toggleMenu(true)">
+    <div class="logo">T<span>RX</span></div>
+</header>
+
+<div id="sideMenu">
+    <span class="close-btn" onclick="toggleMenu(false)">&times;</span>
+    <h2 style="color: var(--purple); text-shadow: 0 0 10px var(--purple);">قائمة التنقل الليلية</h2>
+    <a onclick="scrollToSection('iosSection')" class="btn-install" style="width: 80%;">هاك الآيفون 🍎</a>
+    <a onclick="scrollToSection('androidSection')" class="btn-install" style="width: 80%;">هاك الأندرويد 🤖</a>
+    <a onclick="scrollToSection('pcSection')" class="btn-install" style="width: 80%;">هاك الكمبيوتر 💻</a>
+    <a href="https://discord.gg/haX59nFsM" class="btn-install" style="width: 80%; background: #5865F2;">دعم ديسكورد 💬</a>
+</div>
+
+<div class="container">
+    
+    <div id="home">
+        <h1 class="section-title" style="padding-top: 20px;">TRX Night Edition</h1>
+        <img src="https://raw.githubusercontent.com/hatm12345cc-source/TRX/refs/heads/main/IMG_1996.png" class="main-img-trx dancing">
+        
+        <div class="card" style="text-align: center; border: none; background: transparent;">
+            <a onclick="scrollToSection('iosSection')" class="btn-install btn-nav">هاكات الآيفون 🍎</a>
+            <a onclick="scrollToSection('androidSection')" class="btn-install btn-nav">هاكات الأندرويد 🤖</a>
+            <a onclick="scrollToSection('pcSection')" class="btn-install btn-nav">هاكات الكمبيوتر 💻</a>
+        </div>
+    </div>
+
+    <h2 id="iosSection" class="section-title">(هاك  الآيفون 🍎)</h2>
+    <div class="card">
+        <img src="https://raw.githubusercontent.com/hatm12345cc-source/VN7/refs/heads/main/IMG_1938.jpeg" class="dancing" style="border: 2px solid gold;">
+        <h3></h3>
+        <a href="https://raw.githubusercontent.com/hatm12345cc-source/VN7/refs/heads/main/IMG_1938.jpeg" class="btn-install" style="background: gold; color: black;">Install (VIP MIZAT)</a>
+    </div>
+
+    <div class="card">
+        <img src="https://raw.githubusercontent.com/hatm12345cc-source/VN7/refs/heads/main/IMG_1929.png" class="dancing">
+        <h3>Delta iOS</h3>
+        <a href="itms-services://?action=download-manifest&url=https://delta.bz/manifest.plist" class="btn-install">Install Delta</a>
+        <a href="https://nekoo.eu.org/W7dMvm" class="btn-install" style="background:#6a11cb;">Install Delta VR7</a>
+    </div>
+
+    <h2 id="androidSection" class="section-title">(هاك الأندرويد 🤖)</h2>
+    <div class="card">
+        <img src="https://raw.githubusercontent.com/hatm12345cc-source/VN7xxz/refs/heads/main/IMG_1987.jpeg" class="dancing">
+        <h3>JJSploit & VN</h3>
+        <a href="https://www.mediafire.com/file/gqecdw99e5fyntq/JJSploit_64Bits-2.708.880.apk/file" class="btn-install">Install JJSploit</a>
+        <a href="https://www.mediafire.com/file/iuozigbm6coftwy/JJSploit_VNG_64Bits-2.707.735.apk/file" class="btn-install btn-vn">Install VN</a>
+    </div>
+
+    <div class="card">
+        <img src="https://raw.githubusercontent.com/hatm12345cc-source/krnl/refs/heads/main/IMG_1954.jpeg" class="dancing">
+        <h3>Codex Android</h3>
+        <a href="https://www.mediafire.com/file/80ue9v9kcdmnzhh/Codex+v2.708.apk/file" class="btn-install">Install Codex</a>
+    </div>
+
+    <h2 id="pcSection" class="section-title">(هاك  الكمبيوتر 💻)</h2>
+    <div class="card">
+        <img src="https://raw.githubusercontent.com/hatm12345cc-source/SKINA/refs/heads/main/IMG_1972.jpeg" class="dancing">
+        <h3>Pro Hacker PC</h3>
+        <a href="https://gofile.io/d/6npfj8" class="btn-install">Install Pro Hacker</a>
+    </div>
+</div>
+
+<footer>TRX Store | Powered by Night Sky © 2026</footer>
+
+<script>
+    // توليد النجوم برمجياً
+    const starsContainer = document.getElementById('stars');
+    const starCount = 100;
+
+    for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 'px';
+        star.style.width = size;
+        star.style.height = size;
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+        starsContainer.appendChild(star);
+    }
+
+    function toggleMenu(show) {
+        document.getElementById('sideMenu').style.display = show ? 'flex' : 'none';
+    }
+    
+    function scrollToSection(id) {
+        toggleMenu(false);
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
